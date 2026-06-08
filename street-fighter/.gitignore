@@ -1,0 +1,6 @@
+.vscode
+*.o
+core
+menu
+main
+game
