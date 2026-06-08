@@ -1,0 +1,5 @@
+#!bin/bash
+
+read thrs
+read input
+./ssp_paralelo "${thrs}" < "./inputs/${input}_input.txt" 
