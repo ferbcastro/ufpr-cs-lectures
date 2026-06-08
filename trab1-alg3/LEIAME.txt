@@ -1,0 +1,78 @@
+    Fernando de Barros Castro - GRR 20232371
+    Giovanna Fioravante Dalledone - GRR 20232370
+    
+    O desenvolvimento do presente trabalho teve início com a implementação
+    da função 'verificaDistanciaStr'. Ela usa a TAD pilha como auxiliar para
+    calcular a distância de edição das palavras na TRIE com relação a uma string
+    de entrada. Ao encontrar uma palavra com distância menor ou igual ao parâmetro
+    'distancia', essa é impressa no terminal. É inspirada na matriz de levenshtein,
+    diferindo no fato de que calcula as linhas da matriz de edição conforme percorre 
+    a árvore. Isso é possível graças ao fato de que não é necessário ter toda a matriz
+    em memória para calcular uma linha arbitrária 'i' dela.
+    
+    Na sequência, o objeto de desenvolvimento foi a árvore Trie. Essa função, tem duas versões.
+    A segunda é a utilizada no trabalho e a primeira segue abaixo:
+
+    void insereTrie (char *str, int ind, Trie *raiz)
+    {
+        struct nodo *nodo, *final, *aux;
+        int pos = 0;
+        size_t tamStr = strlen (str), i = 0;
+
+        if (!raiz) return;
+
+        /* Encontrar a maior substring compativel */
+        aux = raiz;
+        pos = str[i] - 'a';
+
+        while (i < tamStr && aux->vet[pos])
+        {
+            aux = aux->vet[pos];
+            pos = str[++i] - 'a';
+        }
+
+        /* Tratamento do caso que string eh uma substring de outra na Trie */
+        if (i == tamStr)
+        {
+            if (aux->indice != -1) aux->indice = ind;
+            return;
+        }
+        /* Loop para inserir o resto da string */
+        while (i < (tamStr - 1))
+        {
+            nodo = criaNodo ();
+            aux->vet[pos] = nodo;
+            aux = aux->vet[pos];
+            pos = str[++i] - 'a';
+        }
+
+        final = criaNodo ();
+        final->indice = ind;
+        aux->vet[pos] = final;
+    }
+
+    Nesta versão, o código é iterativo e funciona em três etapas. Na primeira,
+    ocorre uma procura pela maior substring compatível com a palavra a ser inserida.
+    O término da primeira etapa pode ocorrer tanto porque a maior substring foi encontrada,
+    quanto porque a palavra que desejamos inserir já encontra-se na árvore. É nessa verificação
+    que consiste a segunda etapa. Caso a palavra já esteja dentro a árvore, o código termina,
+    caso contrário, segue para a terceira.
+
+    Por fim, é preciso inserir o restante da palavra, ou a palavra inteira caso a não exista
+    maior substring compatível, e a última parte é a responsável por essa tarefa. Vale ressaltar que,
+    dentro do laço de repetição, a palavra será inserida até a sua última letra.
+
+    A função de inserção utilizada no trabalho é recursiva e foi inspirada em um modelo disponibilizado
+    nos exercícios. Ela recebe como parâmetros, um nodo, a string a ser inserida, o índice da string
+    no vetor em que as palvras não estão normalizadas e um iterador que indica a letra atual a ser inserida.
+    
+    Resumidamente, quando a função é chamada e não há um nodo, é criado um. Em seguida, testa-se se a posição
+    da letra é a última, caso seja, o índice que marca o fim da palavra é atribuído ao nodo e a função termina, caso
+    não seja, a função é chamada recursivamente para a próxima letra.
+
+    Da parte da implementação da árvore, a última parte que precisava ser implemetada era a função para desalocar 
+    as estruturas. A ideia dessa função foi adaptar a travessia pós-ordem para o formato da árvore Trie.
+
+    Com tudo pronto, foi possível terminar a main. Essa, por sua vez, guarda as entradas em um vetor auxiliar
+    e insere as palavras normalizadas na árvore. Em seguida, fazemos o 'parsing' do arquivo 'consultas.txt', 
+    imprimindo as palavras selecionadas. Após isso, a memória alocada dinâmicamente é liberada. 

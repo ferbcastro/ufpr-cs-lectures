@@ -1,0 +1,15 @@
+# Ignore files with .o extension
+*.o
+
+# Ignore the .vscode directory
+.vscode/
+
+.*.swp
+
+# Ignore executables in Linux and macOS (no extension)
+# This rule ignores all files without an extension except .gitignore
+main
+dicionario
+
+*.txt
+!LEIAME.txt
